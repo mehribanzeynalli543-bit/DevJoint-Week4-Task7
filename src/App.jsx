@@ -1,17 +1,27 @@
 import React from 'react';
-import ErrorBoundary from './components/ErrorBoundary';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { GlobalProvider } from './context/GlobalContext';
+import Login from './features/auth/components/Login';
 import TodoApp from './features/todos/components/TodoApp';
+import ProtectedRoute from './components/ProtectedRoute';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
-      <div className="p-8 max-w-md w-full bg-white rounded-lg shadow border">
-        <h2 className="text-2xl font-bold mb-6">Feature-Based Struktur</h2>
-        
-        <ErrorBoundary>
-          <TodoApp />
-        </ErrorBoundary>
-      </div>
-    </div>
+    <GlobalProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route 
+            path="/dashboard" 
+            element={
+              <ProtectedRoute>
+                <TodoApp />
+              </ProtectedRoute>
+            } 
+          />
+          <Route path="*" element={<Navigate to="/login" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </GlobalProvider>
   );
 }

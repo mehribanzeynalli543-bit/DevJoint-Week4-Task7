@@ -1,13 +1,13 @@
 import React from 'react';
-import { Navigate, Outlet } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { Navigate } from 'react-router-dom';
 
-export default function ProtectedRoute() {
-  const { token } = useAuth();
+export default function ProtectedRoute({ children }) {
+  const token = localStorage.getItem('token');
 
+  // Əgər token yoxdursa və ya vaxtı bitibsə, /login-ə yönləndir
   if (!token) {
     return <Navigate to="/login" replace />;
   }
 
-  return <Outlet />;
+  return children;
 }

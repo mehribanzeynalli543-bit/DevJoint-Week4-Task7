@@ -1,0 +1,6 @@
+{
+  "todos": [
+    { "id": 1, "title": "Json-server tapşırığı 1", "completed": false },
+    { "id": 2, "title": "Json-server tapşırığı 2", "completed": true }
+  ]
+}
